@@ -27,17 +27,15 @@
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
+        <div id="unity-loading-title">RealQuest</div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
       </div>
       <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">RealQuest</div>
-      </div>
+      <button id="unity-fullscreen-button" type="button" aria-label="Fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg>
+      </button>
     </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -134,8 +132,13 @@
               }).then((unityInstance) => {
                 window.unityInstance = unityInstance;
                 document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                // 로딩이 끝난 뒤에만 전체 화면 버튼 표시
+                var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+                fullscreenButton.classList.add("ready");
+                fullscreenButton.onclick = () => {
                   unityInstance.SetFullscreen(1);
+                  // 이후 키 입력이 버튼이 아닌 게임으로 가도록 포커스 해제
+                  fullscreenButton.blur();
                 };
 
               }).catch((message) => {
